@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    background: #fafafa;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin: 0 15px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: #ffd700;
+}
+
+
+.parallax {
+    min-height: 500px;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.parallax::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.parallax>* {
+    position: relative;
+    z-index: 1;
+}
+
+.parallax h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.parallax p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+
+.parallax1 {
+    background-image: url('./images/mountain.jpeg');
+}
+
+.parallax2 {
+    background-image: url('./images/beach.jpeg');
+}
+
+
+.content {
+    padding: 60px 40px;
+    text-align: center;
+    background: white;
+}
+
+.content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.content p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+
+.content-overlay {
+  position: relative;
+  z-index: 10;
+  max-width: 700px;
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  border-radius: 10px;
+}
+.parallax-zoom {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+
+  background: url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1920&q=80') center center/cover no-repeat;
+}
+
+.parallax-zoom::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+
+  background: inherit;
+  background-size: 110%; /* start zoomed in slightly */
+  background-position: center;
+  transition: background-size 0.7s ease;
+  z-index: 0;
+}
+
+/* Zoom in more on hover */
+.parallax-zoom:hover::before {
+  background-size: 125%;
+}
+
+.parallax-zoom > .overlay {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 20px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 12px;
+}
+
+
+.cards-section {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 60px 40px;
+    margin-top: -120px; 
+    position: relative;
+    z-index: 5;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 280px;
+    backdrop-filter: blur(6px); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: #555;
+    padding: 0 15px 20px;
+    font-size: 0.95rem;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.parallax-transition {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+
+.parallax-transition::before,
+.parallax-transition::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  transition: clip-path 0.4s ease-out;
+}
+
+.parallax-transition::before {
+  background-image: url('./images/mountain1.jpg');
+  z-index: 0;
+}
+
+
+.parallax-transition::after {
+  background-image: url('./images/mountain2.webp');
+  z-index: 1;
+  clip-path: inset(100% 0 0 0); 
+}
+
+.parallax-transition:hover::after {
+  clip-path: inset(0 0 0 0); 
+}
+
+.parallax-transition .overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.45);
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+}
+
+.gallery {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f8f8f8;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.gallery h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.gallery p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+.footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .cards-section {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+
+  .card {
+    width: 100%;  
+    max-width: 400px;  
+    margin: 0 auto;
+  }
+  
+  .content, .gallery {
+    padding: 40px 20px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .navbar ul li {
+    margin: 8px 0;
+  }
+  
+  .parallax h2 {
+    font-size: 1.8rem;
+  }
+
+  .parallax p {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+
+  .content h2 {
+    font-size: 1.5rem;
+  }
+
+  .content p {
+    font-size: 0.95rem;
+  }
+
+  .cards-section {
+    padding: 20px 10px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .gallery-container {
+    grid-template-columns: repeat(1, 1fr); 
+  }
+}
